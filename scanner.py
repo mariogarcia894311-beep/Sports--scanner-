@@ -1,8 +1,8 @@
 import os
 import requests
 
-API_KEY = os.environ["ODDS_API_KEY"]
-NTFY_TOPIC = os.environ["NTFY_TOPIC"]
+API_KEY = os.environ["ODDS_API_KEY"].strip()
+NTFY_TOPIC = os.environ["NTFY_TOPIC"].strip()
 
 SPORTS = [
     "basketball_nba",
@@ -16,9 +16,11 @@ SPORTS = [
 ]
 
 alerts = []
+base_odds = "".join(["https://api.", "the-odds-api.com", "/v4/sports/"])
+base_ntfy = "".join(["https://", "ntfy.sh/"])
 
 for sport in SPORTS:
-    url = "https://the-odds-api.com" + sport + "/odds/"
+    url = base_odds + sport + "/odds/"
     params = {
         "apiKey": API_KEY,
         "regions": "us",
@@ -51,7 +53,7 @@ for sport in SPORTS:
 body = "\n".join(alerts[:15]) if alerts else "No -110 to -240 favorites found on this scan."
 
 requests.post(
-    "https://ntfy.sh" + NTFY_TOPIC,
+    base_ntfy + NTFY_TOPIC,
     data=body.encode("utf-8"),
     headers={"Title": "Algorithm v2.1 Radar Alert"},
     timeout=15,
