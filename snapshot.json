@@ -3,7 +3,9 @@
     "matchup": "Arizona Wildcats @ Iowa State Cyclones",
     "team": "Iowa State Cyclones",
     "open_ml": -165,
-    "last_ml": -165,
+    "last_ml": -167,
+    "open_total": 150.4,
+    "last_total": 150.4,
     "start": "2027-01-02T17:00:00Z"
   },
   "18a16e48c24998ab3ca114cfaf4a1c2f": {
@@ -11,6 +13,8 @@
     "team": "Cincinnati Bearcats",
     "open_ml": -126,
     "last_ml": -126,
+    "open_total": 137.8,
+    "last_total": 137.8,
     "start": "2027-01-02T17:00:00Z"
   },
   "85f375e17d4bfc1dfc027094c97ffb32": {
@@ -18,34 +22,89 @@
     "team": "Iowa Hawkeyes",
     "open_ml": -162,
     "last_ml": -162,
+    "open_total": 140.8,
+    "last_total": 140.8,
     "start": "2027-01-02T17:00:00Z"
   },
-  "8554dc4cf599ef421e009e7db2f1ff72": {
-    "matchup": "Louisiana Ragin' Cajuns @ Georgia St Panthers",
-    "team": "Georgia St Panthers",
+  "9230f2d2af656a9d9bfac4dd44ff3030": {
+    "matchup": "Evansville Purple Aces @ Northern Iowa Panthers",
+    "team": "Northern Iowa Panthers",
     "open_ml": -240,
     "last_ml": -240,
-    "start": "2027-01-02T18:00:00Z"
+    "open_total": 148.2,
+    "last_total": 148.2,
+    "start": "2027-01-02T19:00:00Z"
+  },
+  "0e03968bc01703c40b1022fdc5727071": {
+    "matchup": "Stony Brook Seawolves @ Hofstra Pride",
+    "team": "Stony Brook Seawolves",
+    "open_ml": -142,
+    "last_ml": -142,
+    "open_total": 128.5,
+    "last_total": 128.5,
+    "start": "2027-01-02T19:00:00Z"
+  },
+  "30a059557a50285df549ecb3548a7b92": {
+    "matchup": "Middle Tennessee Blue Raiders @ Kennesaw St Owls",
+    "team": "Kennesaw St Owls",
+    "open_ml": -210,
+    "last_ml": -210,
+    "open_total": 146.8,
+    "last_total": 146.8,
+    "start": "2027-01-02T19:00:00Z"
+  },
+  "46acbc467562b749027c2b9790ea7333": {
+    "matchup": "Louisiana Tech Bulldogs @ Old Dominion Monarchs",
+    "team": "Old Dominion Monarchs",
+    "open_ml": -172,
+    "last_ml": -172,
+    "open_total": 132.2,
+    "last_total": 132.2,
+    "start": "2027-01-02T19:00:00Z"
   },
   "7c9760bc3e0e0dfa4a30398154cd1f58": {
     "matchup": "Oregon Ducks @ Penn State Nittany Lions",
     "team": "Oregon Ducks",
     "open_ml": -133,
     "last_ml": -133,
+    "open_total": 154.6,
+    "last_total": 154.6,
     "start": "2027-01-02T19:00:00Z"
   },
   "43a86cff0e52568723c063b52ae4f333": {
     "matchup": "Dayton Flyers @ Davidson Wildcats",
     "team": "Davidson Wildcats",
     "open_ml": -208,
-    "last_ml": -208,
+    "last_ml": -197,
+    "open_total": 139.4,
+    "last_total": 139.4,
     "start": "2027-01-02T19:30:00Z"
+  },
+  "3356b4e25003c55ff4b8f4cd2e2c35c5": {
+    "matchup": "Southern Miss Golden Eagles @ Georgia Southern Eagles",
+    "team": "Georgia Southern Eagles",
+    "open_ml": -170,
+    "last_ml": -170,
+    "open_total": 159.8,
+    "last_total": 159.8,
+    "start": "2027-01-02T20:00:00Z"
+  },
+  "7a21a9d39d03082657c11ad3cad0d315": {
+    "matchup": "Southern Illinois Salukis @ Valparaiso Beacons",
+    "team": "Valparaiso Beacons",
+    "open_ml": -215,
+    "last_ml": -215,
+    "open_total": 156.2,
+    "last_total": 156.2,
+    "start": "2027-01-02T20:00:00Z"
   },
   "87d77c9f6714e930e3b453e245a6a4a1": {
     "matchup": "Virginia Tech Hokies @ Wake Forest Demon Deacons",
     "team": "Wake Forest Demon Deacons",
     "open_ml": -121,
     "last_ml": -121,
+    "open_total": 150.1,
+    "last_total": 150.1,
     "start": "2027-01-02T20:30:00Z"
   },
   "5748e2238abba91fd89f64d2ed943789": {
@@ -53,6 +112,8 @@
     "team": "Nebraska Cornhuskers",
     "open_ml": -169,
     "last_ml": -169,
+    "open_total": 149.6,
+    "last_total": 149.6,
     "start": "2027-01-02T20:45:00Z"
   },
   "2365f5b3d396ce5c8b12ee4e0fd47c36": {
@@ -60,13 +121,17 @@
     "team": "Kentucky Wildcats",
     "open_ml": -120,
     "last_ml": -120,
+    "open_total": 142.6,
+    "last_total": 142.6,
     "start": "2027-01-02T21:00:00Z"
   },
   "0efd92f2b73699430fb881f4e35d91f2": {
     "matchup": "Hawai'i Rainbow Warriors @ San Jos\u00e9 St Spartans",
     "team": "San Jos\u00e9 St Spartans",
     "open_ml": -159,
-    "last_ml": -159,
+    "last_ml": -163,
+    "open_total": 145.5,
+    "last_total": 145.5,
     "start": "2027-01-02T22:00:00Z"
   },
   "497a309c88d6879588346836f8b74c4f": {
@@ -74,6 +139,8 @@
     "team": "Oklahoma Sooners",
     "open_ml": -124,
     "last_ml": -124,
+    "open_total": 37.9,
+    "last_total": 37.9,
     "start": "2027-01-02T17:00:00Z"
   },
   "5baeead62b33b3045724e68cfa228992": {
@@ -81,6 +148,8 @@
     "team": "Texas Longhorns",
     "open_ml": -169,
     "last_ml": -169,
+    "open_total": 49.4,
+    "last_total": 49.4,
     "start": "2027-01-02T21:00:00Z"
   },
   "463e4b62d1ce56e5db8c960ad4543782": {
@@ -88,6 +157,8 @@
     "team": "Brighton and Hove Albion",
     "open_ml": -130,
     "last_ml": -130,
+    "open_total": 3.3,
+    "last_total": 3.3,
     "start": "2027-01-02T12:30:00Z"
   },
   "65fb374c9824e5fc73c075002d5bf2d9": {
@@ -95,6 +166,8 @@
     "team": "Brentford",
     "open_ml": -180,
     "last_ml": -180,
+    "open_total": 2.7,
+    "last_total": 2.7,
     "start": "2027-01-02T15:00:00Z"
   },
   "ff08e916069f446df13d7d0f27d89022": {
@@ -102,6 +175,8 @@
     "team": "Atl\u00e9tico Madrid",
     "open_ml": -150,
     "last_ml": -150,
+    "open_total": 2.6,
+    "last_total": 2.6,
     "start": "2027-01-02T13:00:00Z"
   },
   "34def6f4750119856258d02831d6c9ea": {
@@ -109,6 +184,8 @@
     "team": "Real Sociedad",
     "open_ml": -156,
     "last_ml": -156,
+    "open_total": 2.8,
+    "last_total": 2.8,
     "start": "2027-01-02T17:30:00Z"
   }
 }
