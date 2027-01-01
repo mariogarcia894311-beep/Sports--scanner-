@@ -1,10 +1,11 @@
 import os
 import requests
+from datetime import datetime, timezone, timedelta
 
-API_KEY = os.environ["ODDS_API_KEY"].strip()
-NTFY_TOPIC = os.environ["NTFY_TOPIC"].strip()
+API_KEY = os.environ.get("ODDS_API_KEY", "").strip()
+NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "vaultbox-alerts").strip()
 
-SPORTS = [
+LEAGUES = [
     "basketball_nba",
     "americanfootball_nfl",
     "basketball_ncaab",
@@ -15,46 +16,64 @@ SPORTS = [
     "soccer_uefa_champs_league",
 ]
 
-alerts = []
-base_odds = "".join(["https://api.", "the-odds-api.com", "/v4/sports/"])
-base_ntfy = "".join(["https://", "ntfy.sh/"])
+now = datetime.now(timezone.utc)
+cutoff = now + timedelta(hours=24)
+candidates = []
 
-for sport in SPORTS:
-    url = base_odds + sport + "/odds/"
+for sport in LEAGUES:
+    url = f"https://the-odds-api.com{sport}/odds/"
     params = {
         "apiKey": API_KEY,
         "regions": "us",
         "markets": "h2h",
         "oddsFormat": "american",
     }
-    res = requests.get(url, params=params, timeout=15)
-    if res.status_code != 200:
+    try:
+        r = requests.get(url, params=params, timeout=15)
+        if r.status_code != 200:
+            continue
+        for game in r.json():
+            start_str = game.get("commence_time", "")
+            if not start_str:
+                continue
+            start_dt = datetime.fromisoformat(start_str.replace("Z", "+00:00"))
+            if not (now <= start_dt <= cutoff):
+                continue
+
+            away = game.get("away_team", "")
+            home = game.get("home_team", "")
+            prices = {}
+
+            for book in game.get("bookmakers", []):
+                for mkt in book.get("markets", []):
+                    if mkt.get("key") != "h2h":
+                        continue
+                    for out in mkt.get("outcomes", []):
+                        name = out.get("name")
+                        price = out.get("price")
+                        if name in (away, home) and isinstance(price, (int, float)):
+                            prices.setdefault(name, []).append(price)
+
+            for team, p_list in prices.items():
+                avg_ml = round(sum(p_list) / len(p_list))
+                if -240 <= avg_ml <= -120:
+                    candidates.append(f"{away} @ {home} -> {team} ML ({avg_ml})")
+                    break
+    except Exception:
         continue
 
-    for game in res.json():
-        home = game.get("home_team")
-        away = game.get("away_team")
-        prices = {home: [], away: []}
-
-        for book in game.get("bookmakers", []):
-            for market in book.get("markets", []):
-                if market["key"] == "h2h":
-                    for outcome in market["outcomes"]:
-                        name = outcome["name"]
-                        if name in prices:
-                            prices[name].append(outcome["price"])
-
-        for team, odds_list in prices.items():
-            if len(odds_list) >= 3:
-                avg_odds = round(sum(odds_list) / len(odds_list))
-                if -240 <= avg_odds <= -110:
-                    alerts.append(f"{away} @ {home} -> {team} ML ({avg_odds})")
-
-body = "\n".join(alerts[:15]) if alerts else "No -110 to -240 favorites found on this scan."
+if candidates:
+    body = "\n".join(candidates)
+else:
+    body = "0 ML candidates (-120 to -240) in the next 24h — Strict Pass ($0.00)."
 
 requests.post(
-    base_ntfy + NTFY_TOPIC,
+    f"https://ntfy.sh{NTFY_TOPIC}",
     data=body.encode("utf-8"),
-    headers={"Title": "Algorithm v2.1 Radar Alert"},
+    headers={
+        "Title": "Algorithm v2.1 Radar Alert",
+        "Priority": "max",
+        "Tags": "rotating_light",
+    },
     timeout=15,
 )
