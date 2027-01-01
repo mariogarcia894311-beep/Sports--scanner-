@@ -27,7 +27,9 @@ except Exception:
 now = datetime.now(timezone.utc)
 cutoff = now + timedelta(hours=24)
 new_snap = {}
-alerts = []
+green_lights = []
+traps = []
+open_locks = []
 
 S = chr(47)
 ODDS_HOST = "api." + "the-odds-api.com"
@@ -38,7 +40,7 @@ for sport in LEAGUES:
     params = {
         "apiKey": API_KEY,
         "regions": "us",
-        "markets": "h2h",
+        "markets": "h2h,totals",
         "oddsFormat": "american",
     }
     try:
@@ -57,22 +59,36 @@ for sport in LEAGUES:
             away = game.get("away_team", "")
             home = game.get("home_team", "")
             prices = {}
+            totals = []
 
             for book in game.get("bookmakers", []):
                 for mkt in book.get("markets", []):
-                    if mkt.get("key") != "h2h":
-                        continue
-                    for out in mkt.get("outcomes", []):
-                        name = out.get("name")
-                        price = out.get("price")
-                        if name in (away, home) and isinstance(price, (int, float)):
-                            prices.setdefault(name, []).append(price)
+                    if mkt.get("key") == "h2h":
+                        for out in mkt.get("outcomes", []):
+                            name = out.get("name")
+                            price = out.get("price")
+                            if name in (away, home) and isinstance(price, (int, float)):
+                                prices.setdefault(name, []).append(price)
+                    elif mkt.get("key") == "totals":
+                        for out in mkt.get("outcomes", []):
+                            pt = out.get("point")
+                            if isinstance(pt, (int, float)):
+                                totals.append(pt)
+
+            avg_total = round(sum(totals) / len(totals), 1) if totals else None
+            prev_entry = old_snap.get(gid, {})
+
+            if avg_total is not None:
+                open_total = prev_entry.get("open_total", avg_total)
+                if open_total - avg_total >= 3.0:
+                    traps.append(f"TRAP WARNING (Total Drop): {away} @ {home} O/U {open_total} -> {avg_total}")
+            else:
+                open_total = prev_entry.get("open_total")
 
             for team, p_list in prices.items():
                 avg_ml = round(sum(p_list) / len(p_list))
                 if -240 <= avg_ml <= -120:
-                    prev_entry = old_snap.get(gid)
-                    if prev_entry and prev_entry.get("team") == team:
+                    if prev_entry.get("team") == team:
                         open_ml = prev_entry.get("open_ml", avg_ml)
                     else:
                         open_ml = avg_ml
@@ -82,20 +98,18 @@ for sport in LEAGUES:
                         "team": team,
                         "open_ml": open_ml,
                         "last_ml": avg_ml,
+                        "open_total": open_total,
+                        "last_total": avg_total,
                         "start": start_str,
                     }
 
                     diff = open_ml - avg_ml
                     if diff >= 10:
-                        tag = f"[+{diff}c STEAM]"
+                        green_lights.append(f"GREEN LIGHT STEAM: {team} ML ({open_ml} -> {avg_ml}) [+{diff}c]")
                     elif diff <= -10:
-                        tag = f"[{diff}c DRIFT - SKIP]"
-                    elif open_ml != avg_ml:
-                        tag = f"[{open_ml} -> {avg_ml}]"
+                        traps.append(f"TRAP WARNING (Drift): {team} ML ({open_ml} -> {avg_ml}) [{diff}c]")
                     else:
-                        tag = "[OPEN LOCKED]"
-
-                    alerts.append(f"{away} @ {home} -> {team} ML ({open_ml} -> {avg_ml}) {tag}")
+                        open_locks.append(f"WATCH: {away} @ {home} -> {team} ML ({open_ml} -> {avg_ml})")
                     break
     except Exception:
         continue
@@ -103,16 +117,21 @@ for sport in LEAGUES:
 with open(SNAP_FILE, "w", encoding="utf-8") as f:
     json.dump(new_snap, f, indent=2)
 
-if alerts:
-    body = "\n".join(alerts)
-else:
-    body = "0 ML candidates (-120 to -240) in next 24h — Strict Pass ($0.00)."
+lines = []
+if green_lights:
+    lines.extend(green_lights)
+if traps:
+    lines.extend(traps)
+if open_locks:
+    lines.extend(open_locks)
+
+body = "\n".join(lines) if lines else "0 ML candidates (-120 to -240) in next 24h — Strict Pass ($0.00)."
 
 requests.post(
     f"https:{S}{S}{NTFY_HOST}{S}{NTFY_TOPIC}",
     data=body.encode("utf-8"),
     headers={
-        "Title": "Algorithm v2.1 Line-Move Radar",
+        "Title": "Algorithm v2.1 Steam & Trap Radar",
         "Priority": "max",
         "Tags": "rotating_light",
     },
