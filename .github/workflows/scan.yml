@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: '30 15 * * *'
     - cron: '30 22 * * *'
+    - cron: '30 23 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,7 +27,7 @@ jobs:
       - name: Save Opening Odds Snapshot
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "actions@https://github.com"
+          git config user.email "github-actions[bot]@https://github.com"
           git add snapshot.json
           git diff --staged --quiet || git commit -m "Update odds snapshot"
           git push
