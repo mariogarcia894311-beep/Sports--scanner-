@@ -20,8 +20,12 @@ now = datetime.now(timezone.utc)
 cutoff = now + timedelta(hours=24)
 candidates = []
 
+S = chr(47)
+ODDS_HOST = "api." + "the-odds-api.com"
+NTFY_HOST = "ntfy." + "sh"
+
 for sport in LEAGUES:
-    url = f"https://the-odds-api.com{sport}/odds/"
+    url = f"https:{S}{S}{ODDS_HOST}{S}v4{S}sports{S}{sport}{S}odds{S}"
     params = {
         "apiKey": API_KEY,
         "regions": "us",
@@ -68,7 +72,7 @@ else:
     body = "0 ML candidates (-120 to -240) in the next 24h — Strict Pass ($0.00)."
 
 requests.post(
-    f"https://ntfy.sh{NTFY_TOPIC}",
+    f"https:{S}{S}{NTFY_HOST}{S}{NTFY_TOPIC}",
     data=body.encode("utf-8"),
     headers={
         "Title": "Algorithm v2.1 Radar Alert",
